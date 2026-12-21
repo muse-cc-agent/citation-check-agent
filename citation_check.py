@@ -204,6 +204,17 @@ def run_citation_check(user_text: str) -> dict:
         lines.append("")
 
     verdict = _verdict(scores, len(domains))
+    plain = {
+        "SUPPORTED (origin + independent corroboration)":
+            "✅ Safe to cite — origin plus independent corroboration.",
+        "SUPPORTED BY ONE SOURCE (no independent corroboration yet)":
+            "🟡 Probably safe — one source supports it; add a second to be sure.",
+        "PARTIALLY SUPPORTED":
+            "🟠 Read before citing — only part of the claim is supported.",
+        "WEAKLY SUPPORTED":
+            "🟠 Weak — the source barely supports this claim.",
+    }.get(verdict, "🔴 Do not cite — the source does not support this claim.")
+    lines.insert(0, f"**{plain}**")
     lines.append(f"**Verdict: {verdict}**")
     if scores and len(domains) < 2:
         lines.append("Tip: add a second, independent source URL and I'll "
